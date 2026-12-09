@@ -17,6 +17,7 @@
     pkg:
     builtins.elem (lib.getName pkg) [
       "claude-code"
+      "antigravity-cli"
     ];
 
   environment = {
@@ -24,6 +25,7 @@
       inputs.joevim.packages.${pkgs.stdenv.hostPlatform.system}.default
       pkgs.claude-code
       pkgs.codex
+      pkgs.antigravity-cli
     ];
 
     variables.EDITOR = "nvim";
