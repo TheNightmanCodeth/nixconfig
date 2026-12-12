@@ -26,6 +26,7 @@
       pkgs.claude-code
       pkgs.codex
       pkgs.antigravity-cli
+      pkgs.tmux
     ];
 
     variables.EDITOR = "nvim";
