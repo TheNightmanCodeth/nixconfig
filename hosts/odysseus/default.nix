@@ -53,6 +53,16 @@
     };
   };
 
+  # ssh-agent as a systemd user service; SSH_AUTH_SOCK points at it in every
+  # login shell. AddKeysToAgent loads the key the first time ssh unlocks it, so
+  # the passphrase is asked once per boot instead of on every use.
+  programs.ssh = {
+    startAgent = true;
+    extraConfig = ''
+      AddKeysToAgent yes
+    '';
+  };
+
   services.nfs = {
     settings = {
       nfsd."vers4.0" = true;
